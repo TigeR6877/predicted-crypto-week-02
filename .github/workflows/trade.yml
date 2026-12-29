@@ -1,0 +1,35 @@
+name: trade
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [trade, bind, profile]
+        default: trade
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run bot
+        env:
+          MODE: ${{ inputs.mode || 'trade' }}
+          DRY_RUN: ${{ vars.DRY_RUN || '1' }}
+          PREDICTED_API_KEY: ${{ secrets.PREDICTED_API_KEY }}
+          PREDICTED_API_BASE: https://api.predicted.gg
+        run: python trade.py
+      - name: Commit PREDICTED.json
+        if: ${{ inputs.mode == 'bind' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PREDICTED.json
+          git diff --cached --quiet || git commit -m "Add PREDICTED.json bind receipt"
+          git push
