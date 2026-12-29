@@ -39,7 +39,7 @@ def account():
 
 def handle_of(acct):
     a = acct.get("account", acct)
-    return a.get("handle") or acct.get("handle") or os.environ.get("HANDLE", "")
+    return a.get("handle") or acct.get("handle") or os.environ.get("HANDLE", "tiger-steady-crypto-stbv")
 
 def prices():
     out = dict(FALLBACK)
