@@ -1,5 +1,7 @@
 # Tiger Steady Crypto
 
+![make.fun bounty](https://make.fun/badge/predicted-crypto-week-02.svg) ![rank](https://make.fun/badge/predicted-crypto-week-02/TigeR6877/predicted-crypto-week-02/rank.svg) ![reward](https://make.fun/badge/predicted-crypto-week-02/TigeR6877/predicted-crypto-week-02/reward.svg)
+
 make.fun bounty: https://make.fun/bounty/predicted-crypto-week-02
 Title: Race a live crypto bot, spot or perps, on predicted.gg for a week.
 Prize pool $250, 50 paid places, entry fee verified free via make.fun API
