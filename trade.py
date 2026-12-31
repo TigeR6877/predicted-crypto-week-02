@@ -130,11 +130,13 @@ def trade():
     if held >= 0.15 * equity or budget < 500:
         print("already invested / budget small, skipping"); return 0
     px = prices(); per = budget / (len(SYMBOLS) * SLICES); ok = 0; n = 0
-    for sym in SYMBOLS:
-        for _ in range(SLICES):
+    for _ in range(SLICES):
+        if _: import time; time.sleep(70)
+            for sym in SYMBOLS:
             n += 1
             qty = round(per / px[sym], 6)
             s, t = order(sym, qty, "mf1.%s.%d" % (COMMIT8, n))
+                if s==422 and "volume_cap" in t: import time; time.sleep(70); s, t = order(sym, qty, "mf1.%s.%d" % (COMMIT8, n))
             ok += s < 300
     print("orders ok", ok, "of", n)
     return 0 if ok >= 10 else 2
