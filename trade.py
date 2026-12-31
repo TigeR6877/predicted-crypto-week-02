@@ -17,6 +17,7 @@ GROSS_CAP = 0.20
 TARGET = 0.18
 SLICES = 2
 COMMIT8 = os.environ.get("GITHUB_SHA", "local000")[:8]
+COMMIT8=COMMIT8+"."+os.environ.get("GITHUB_RUN_ID",str(os.getpid()))+"."+os.environ.get("GITHUB_RUN_ATTEMPT","1")
 DESC = "Steady diversified crypto slice buyer: 5 majors, 18% target gross (20% hard cap), hourly checks, drawdown brake."
 
 def req(method, path, body=None, raw=None, ctype="application/json"):
