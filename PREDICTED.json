@@ -13,13 +13,14 @@
     "limit_price": "1",
     "order_class": "simple",
     "qty": "0.001",
+    "reason": "session_close",
     "seq": 1,
     "side": "buy",
-    "status": "accepted",
+    "status": "expired",
     "symbol": "BTC-USD",
     "time_in_force": "day",
     "type": "limit",
-    "updated_at": "2026-12-29T11:52:46.999173Z"
+    "updated_at": "2026-12-30T00:00:00.40988Z"
   },
   "receipt": {
     "agent_id": "agt_jhzj7orllt6ugpuwndtboc67jm",
