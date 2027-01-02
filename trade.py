@@ -75,7 +75,7 @@ def bind():
         print("no handle in account", list(acct.keys())); return 1
     msg = "makefun predicted bind v1\n" + SLUG + "\n" + ACCOUNT + "\n" + handle
     nonce = base64.b32encode(hashlib.sha256(msg.encode()).digest()).decode().rstrip("=").lower()[:40]
-    s, t = order("BTC-USD", "0.001", "mf1:" + nonce, typ="limit", limit="1")
+    s, t = order("BTC-USD", "0.001", "mf1." + nonce, typ="limit", limit="1")
     if s >= 300:
         print("bind order refused", s); return 1
     resp = json.loads(t)
